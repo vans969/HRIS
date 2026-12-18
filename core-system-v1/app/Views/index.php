@@ -173,7 +173,6 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
         color: #EDEEF0;
         font-weight: 400;
     }
-
 </style>
 
 <section class="hris-dashboard" aria-label="HR Dashboard">
@@ -188,23 +187,35 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
     <div class="row gx-3 gy-4">
         <div class="col-12 col-md-6">
             <article class="card hris-card hris-total h-100 hris-total-manpower">
+
                 <h2 class="d-flex align-items-center gap-2">
-                    <span class="hris-total-icon"><img src="<?= base_url('public/assets/icon/sidebar/icon-manpower-request.svg') ?>" alt="" onerror="this.hidden = true"></span>
+                    <img src="<?= base_url('public/assets/icon/dashboard/icon-manpower-request.svg') ?>"
+                        style="width:32px; height:32px; object-fit:contain; flex-shrink:0;"
+                        alt="">
+
                     Total Manpower Request
                 </h2>
+
                 <strong><?= esc(sprintf('%02d', $totals['manpower'])) ?></strong>
                 <p>Completed request</p>
+
             </article>
         </div>
 
         <div class="col-12 col-md-6">
             <article class="card hris-card hris-total h-100">
+
                 <h2 class="d-flex align-items-center gap-2">
-                    <span class="hris-total-icon"><img src="<?= base_url('public/assets/icon/sidebar/icon-assignment-letter.svg') ?>" alt="" onerror="this.hidden = true"></span>
+                    <img src="<?= base_url('public/assets/icon/dashboard/icon-assignment-letter.svg') ?>"
+                        style="width:32px; height:32px; object-fit:contain; flex-shrink:0;"
+                        alt="">
+
                     Total Assignment Letters
                 </h2>
+
                 <strong><?= esc(sprintf('%02d', $totals['assignment'])) ?></strong>
                 <p>Completed request</p>
+
             </article>
         </div>
 
@@ -347,7 +358,7 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
 
         document.querySelectorAll('[data-monthly-chart]').forEach(canvas => {
             const key = canvas.dataset.monthlyChart;
-        const title = canvas.closest('.card').querySelector('h2').textContent;
+            const title = canvas.closest('.card').querySelector('h2').textContent;
             new Chart(canvas, {
                 type: 'bar',
                 data: {
@@ -384,7 +395,7 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
                         y: {
                             stacked: true,
                             min: 0,
-                            suggestedMax: 100,
+                            suggestedMax: key === 'manpower' ? 100 : undefined,
                             grid: {
                                 color: '#292B30'
                             },
@@ -393,7 +404,8 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
                             },
                             ticks: {
                                 color: textColor,
-                                stepSize: 20,
+                                stepSize: key === 'manpower' ? 20 : undefined,
+                                precision: 0,
                                 font: {
                                     size: 10
                                 }
@@ -501,8 +513,7 @@ $timelineColors = ['#2C65EB', '#00BA8C', '#FFC858', '#FF5700', '#D80E56'];
             const distribution = data.employeeCharts[key];
             const labels = Object.keys(distribution);
             const values = Object.values(distribution);
-            const colors = key === 'job_levels' ?
-                ['#2C65EB', '#713EB9', '#FF5700', '#D80E56', '#0D7768'] :
+            const colors = key === 'job_levels' ? ['#2C65EB', '#713EB9', '#FF5700', '#D80E56', '#0D7768'] :
                 (labels.length <= 3 ? ['#2C65EB', '#0D7768', '#713EB9'] : data.distributionColors);
             const chart = new Chart(canvas, {
                 type: 'doughnut',

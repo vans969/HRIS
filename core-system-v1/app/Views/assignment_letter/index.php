@@ -169,6 +169,15 @@
     details[open] .assignment-chevron {
         transform: rotate(225deg);
     }
+
+    .assignment-page .assignment-table tbody tr.clickable-row {
+        cursor: pointer;
+    }
+
+    .assignment-page .assignment-table tbody tr.clickable-row:hover>td,
+    .assignment-page .assignment-table tbody tr.clickable-row:focus>td {
+        background-color: #2A2A30;
+    }
 </style>
 
 <?php
@@ -191,7 +200,7 @@ $statusClass = static function (string $status): string {
                 <h1 class="h4 fw-semibold mb-1">Assignment Letter</h1>
                 <p class="small text-muted mb-0">Track business travel requests, approvals, and issued letters.</p>
             </div>
-            <a href="<?= base_url('AssignmentLetter/create') ?>"
+            <a href="<?= base_url('AssignmentLetter/createAssignment') ?>"
                 class="btn btn-primary btn-sm px-3 py-2"
                 style="background-color: #2C65EB; border-color: #2C65EB; color: #FFFFFF;">
                 <span aria-hidden="true">+</span> Create Assignment Letter
@@ -219,9 +228,10 @@ $statusClass = static function (string $status): string {
                         </tr>
                     </thead>
                     <tbody id="assignment-progress-rows">
-                        <?php foreach ($requests as [$id, $purpose, $created, $requester, $status]): ?>
-                            <tr>
-                                <td><?= esc($id) ?></td>
+                        <?php foreach ($requests as [$requestNumber, $purpose, $created, $requester, $status, $id]): ?>
+                            <?php $target_url = base_url('AssignmentLetter/detail?id=' . rawurlencode($id)); ?>
+                            <tr class="clickable-row" tabindex="0" data-url="<?= esc($target_url, 'attr') ?>">
+                                <td><?= esc($requestNumber) ?></td>
                                 <td><?= esc($purpose) ?></td>
                                 <td><?= esc($created) ?></td>
                                 <td><?= esc($requester) ?></td>
@@ -255,9 +265,10 @@ $statusClass = static function (string $status): string {
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($history as [$id, $purpose, $date, $requester, $status]): ?>
-                            <tr>
-                                <td><?= esc($id) ?></td>
+                        <?php foreach ($history as [$requestNumber, $purpose, $date, $requester, $status, $id]): ?>
+                            <?php $target_url = base_url('AssignmentLetter/detail?id=' . rawurlencode($id)); ?>
+                            <tr class="clickable-row" tabindex="0" data-url="<?= esc($target_url, 'attr') ?>">
+                                <td><?= esc($requestNumber) ?></td>
                                 <td><?= esc($purpose) ?></td>
                                 <td><?= esc($date) ?></td>
                                 <td><?= esc($requester) ?></td>
@@ -293,6 +304,18 @@ $statusClass = static function (string $status): string {
         });
 
         assignmentNoResults.hidden = hasResults;
+    });
+
+
+    document.querySelectorAll('.clickable-row').forEach(function(row) {
+        row.addEventListener('click', function() {
+            window.location = this.dataset.url;
+        });
+        row.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                window.location = this.dataset.url;
+            }
+        });
     });
 </script>
 

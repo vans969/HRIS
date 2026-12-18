@@ -201,8 +201,8 @@
                         </tr>
                     </thead>
                     <tbody id="team-rows">
-                        <?php foreach ($teams as [$name, $employeeId, $department, $division, $jobTitle, $joinDate]): ?>
-                            <?php $target_url = base_url('SesnaTeam/detailTeam/' . rawurlencode($employeeId)); ?>
+                        <?php foreach ($teams as [$name, $employeeId, $department, $division, $jobTitle, $joinDate, $idUser]): ?>
+                            <?php $target_url = base_url('SesnaTeam/detailTeam/' . $idUser); ?>
                             <tr class="team-row" data-name="<?= esc($name, 'attr') ?>" data-url="<?= esc($target_url, 'attr') ?>"
                                 tabindex="0" onclick="window.location.href=this.dataset.url"
                                 onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();window.location.href=this.dataset.url;}">

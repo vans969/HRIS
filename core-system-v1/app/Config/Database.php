@@ -36,7 +36,7 @@ class Database extends Config
         'username'     => 'root',
         'password'     => '',
         // 'database'     => 'db_monitoring',
-        'database'     => 'db_smart',
+        'database'     => 'u126464583_supply_chain',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,

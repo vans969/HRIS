@@ -1,7 +1,7 @@
--- HRIS initial schema. Import into the selected db_smart database.
+-- HRIS initial schema. Import into the u126464583_supply_chain database.
 -- Status codes are nullable until approval and workflow mappings are defined.
 
-CREATE TABLE tb_manpower_request (
+CREATE TABLE IF NOT EXISTS tb_manpower_request (
     id_request INT UNSIGNED NOT NULL AUTO_INCREMENT,
     request_id_number VARCHAR(100) NULL,
     job_title TEXT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE tb_manpower_request (
     KEY idx_manpower_reason (id_reason)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_milestone_manpower_request (
+CREATE TABLE IF NOT EXISTS tb_milestone_manpower_request (
     id_milestone INT UNSIGNED NOT NULL AUTO_INCREMENT,
     id_request INT UNSIGNED NULL,
     status_approval INT NULL,
@@ -50,7 +50,7 @@ CREATE TABLE tb_milestone_manpower_request (
         REFERENCES tb_manpower_request (id_request)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_milestone_activity_request (
+CREATE TABLE IF NOT EXISTS tb_milestone_activity_request (
     id_milestone INT UNSIGNED NOT NULL AUTO_INCREMENT,
     id_request INT UNSIGNED NULL,
     status_request INT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE tb_milestone_activity_request (
         REFERENCES tb_manpower_request (id_request)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_candidate_manpower (
+CREATE TABLE IF NOT EXISTS tb_candidate_manpower (
     id_candidate INT UNSIGNED NOT NULL AUTO_INCREMENT,
     id_request INT UNSIGNED NULL,
     name TEXT NULL,
@@ -85,28 +85,38 @@ CREATE TABLE tb_candidate_manpower (
         REFERENCES tb_manpower_request (id_request)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_assignment_letter (
+CREATE TABLE IF NOT EXISTS tb_assignment_letter (
     id_assignment INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    assignment_letter_id VARCHAR(50) NULL,
     employee INT NULL,
     division VARCHAR(255) NULL,
     purpose VARCHAR(255) NULL,
     id_project INT NULL,
     Description TEXT NULL,
     itinerary TEXT NULL,
+    itinerary_name VARCHAR(255) NULL,
     departure_date DATETIME NULL,
     return_date DATETIME NULL,
+    transportation_mode VARCHAR(100) NULL,
     status INT NULL,
     created_at TIMESTAMP NULL DEFAULT NULL,
     created_by INT NULL,
     update_at TIMESTAMP NULL DEFAULT NULL,
     update_by INT NULL,
     PRIMARY KEY (id_assignment),
+    UNIQUE KEY uq_assignment_letter_id (assignment_letter_id),
     KEY idx_assignment_employee (employee),
     KEY idx_assignment_project (id_project),
     KEY idx_assignment_status (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_milestone_assignment_letter (
+CREATE TABLE IF NOT EXISTS tb_assignment_letter_sequence (
+    assignment_year SMALLINT UNSIGNED NOT NULL,
+    last_number INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (assignment_year)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS tb_milestone_assignment_letter (
     id_milestone INT UNSIGNED NOT NULL AUTO_INCREMENT,
     id_assignment INT UNSIGNED NULL,
     status INT NULL,
@@ -119,7 +129,7 @@ CREATE TABLE tb_milestone_assignment_letter (
         REFERENCES tb_assignment_letter (id_assignment)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tb_aditional_assignment (
+CREATE TABLE IF NOT EXISTS tb_aditional_assignment (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     id_assignment INT UNSIGNED NULL,
     aditional_participant INT NULL,

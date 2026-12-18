@@ -489,6 +489,31 @@
             document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function(el) {
                 new bootstrap.Popover(el);
             });
+
+            document.querySelectorAll('.assignment-confirm-action').forEach(function(button) {
+                button.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const form = button.closest('form');
+                    Swal.fire({
+                        title: button.dataset.title,
+                        text: button.dataset.message + ' Make sure everything is correct before continuing.',
+                        icon: 'success',
+                        iconColor: '#17B26A',
+                        background: '#101015',
+                        color: '#fff',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, Confirm',
+                        cancelButtonText: 'Cancel',
+                        buttonsStyling: false,
+                        customClass: {
+                            confirmButton: 'swal2-confirmdone-custom',
+                            cancelButton: 'swal2-cancel-custom'
+                        }
+                    }).then(function(result) {
+                        if (result.isConfirmed) form.submit();
+                    });
+                });
+            });
         });
     </script>
 
